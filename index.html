@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHECKPOINT 3 — DEBOYS</title>
+  <style>
+    body {
+      background: radial-gradient(circle, #0a0a0a, #000);
+      color: #fff;
+      font-family: "Courier New", monospace;
+      text-align: center;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2em;
+      letter-spacing: 2px;
+      color: #ff0066;
+      text-shadow: 0 0 20px #ff0066;
+      margin-bottom: 30px;
+    }
+
+    button {
+      background: transparent;
+      border: 2px solid #ff0066;
+      color: #ff0066;
+      padding: 12px 40px;
+      border-radius: 10px;
+      font-size: 1.2em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff0066;
+      color: #fff;
+      box-shadow: 0 0 15px #ff0066;
+    }
+
+    p {
+      margin-top: 25px;
+      font-size: 1em;
+      color: #bbb;
+    }
+  </style>
+</head>
+<body>
+  <h1>CHECKPOINT 3 — DEBOYS</h1>
+  <button id="openBtn">OPEN</button>
+  <p id="statusText"></p>
+
+  <script>
+    const btn = document.getElementById("openBtn");
+    const status = document.getElementById("statusText");
+    let waiting = false;
+
+    btn.addEventListener("click", () => {
+      if (waiting) return;
+      waiting = true;
+      btn.disabled = true;
+      status.textContent = "Wait 10 seconds...";
+      btn.textContent = "PLEASE WAIT...";
+      setTimeout(() => {
+        btn.textContent = "LINKS";
+        btn.disabled = false;
+        waiting = false;
+        btn.onclick = () => {
+          window.location.href = "https://www.mediafire.com/file/qzcy7wbzt3onb25/checkpoint+3+.txt/file";
+        };
+        status.textContent = "Ready!";
+      }, 10000);
+    });
+  </script>
+</body>
+</html>
